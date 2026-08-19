@@ -1,7 +1,7 @@
 const menuBGGifs = [
-    "https://cdn.discordapp.com/attachments/831810403591520277/1526833579227746304/dgd.gif?ex=6a85f1d4&is=6a84a054&hm=7c2aa0c10f0b06739d4dcb215fec1f1af68496cf0c9d0d5cd873fccf294ff861&",
-    "https://cdn.discordapp.com/attachments/831810403591520277/1535938903855341658/Screenshot_2026-08-09_at_2.12.46_AM.png?ex=6a857393&is=6a842213&hm=37bf0fb37dc3597b502fb33e8097dd94e6683ae7662e0497af87fcb5165cfeec&",
-    "https://media.discordapp.net/attachments/1216863197202743316/1387463808938676455/ezgif-7fb59752ca6237-unscreen.gif?width=332&height=324&ex=6a85d45d&is=6a8482dd&hm=e8d684bb22136cc250e265d158d43d56e04306273d12becb93178e7fdee670ac&",
+    "https://media1.tenor.com/m/f0m8hXgjaUcAAAAd/tiger-dog.gif",
+    "https://media1.tenor.com/m/8AtvqiYPm04AAAAd/cat-leaf.gif",
+    "https://media1.tenor.com/m/Jj2Jvwf0D2IAAAAd/rdc-mark.gif",
     "https://media1.tenor.com/m/KN-rhd4ZKtUAAAAd/osamason-stare.gif",
     "https://media1.tenor.com/m/lsjmxdcN52IAAAAd/raverobber-saiyan-walk.gif",
     "https://media1.tenor.com/m/IJfp9mOKAP8AAAAd/tung-tung-tung-sahur-tung.gif",
@@ -28,7 +28,7 @@ function sideContainerisIN(TimeoutDur) {
 sideContainerisIN(600)
 
 // Background Change Function
-let ChangeIndex = 0
+let ChangeIndex = -1
 let bgTimerInterval = null
 function LoopBGChange() {
    ChangeIndex++
