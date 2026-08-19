@@ -1,0 +1,187 @@
+body {
+    background-color: rgba(0, 0, 0, 0.916);
+    margin: 0;
+}
+
+#RandomGif {
+    position: absolute;
+    opacity: 0.2;
+    background-image: url(https://cdn.discordapp.com/attachments/831810403591520277/1526833579227746304/dgd.gif?ex=6a85f1d4&is=6a84a054&hm=7c2aa0c10f0b06739d4dcb215fec1f1af68496cf0c9d0d5cd873fccf294ff861&);
+    width: 100vw;
+    height: 100vh;
+
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    filter: blur(16px);
+    transition: opacity 0.5s;
+}
+
+#sidecontainer {
+    background-color: rgba(127, 255, 212, 0);
+    height: 100vh;
+    width: 500px;
+
+    /* Center the sidebox */
+    display: flex;
+    align-items: center;
+    padding-left: 50px;
+
+    position: absolute;
+    left: -550px;
+
+    /* display: block; */
+    transition: left 0.5s;
+}
+
+#sidecontainer {
+    /* transition: left 2.5s; */
+    /* left: 0px; */
+    /* display: none; */
+}
+
+#sidecontainer #sidebox {
+    background-color: rgb(62, 61, 61);
+    width: 400px;
+    height: 600px;
+    
+    position: relative;
+    left: 0px;
+
+    border: solid 5px;
+    border-radius: 25px;
+    border-color: rgb(44, 44, 44);
+
+    box-shadow: 0px 4px 10px;
+
+}
+
+
+#ButtonsDiv {
+    background-color: rgba(99, 255, 104, 0);
+    width: 300px;
+    height: 60px;
+    
+    position: absolute;
+    left: 50px;
+    top: 450px;
+}
+
+#ButtonsDiv .UButton {
+    width: 100%;
+    height: 100%;
+    font-size: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    
+    border: solid 5px;
+    border-radius: 10px;
+
+    box-shadow: 0px 4px 10px;
+
+    scale: 1;
+    transition: background-color .25s, scale .25s, border-color .25s;
+    margin-bottom: 10px;
+}
+
+#ButtonsDiv #CButton { 
+    background-color: rgb(130, 216, 111);
+    border-color: rgb(133, 230, 111);
+}
+
+#ButtonsDiv #JButton { 
+    background-color: rgb(216, 111, 111);
+    border-color: rgb(230, 111, 111);
+}
+
+#ButtonsDiv #JButton:hover { 
+    scale: 1.1; 
+    background-color: rgb(220, 91, 91);
+    border-color: rgb(228, 97, 97);
+    cursor: pointer;
+}
+
+#ButtonsDiv #CButton:hover {
+    scale: 1.1; 
+    background-color: rgb(118, 221, 95);
+    border-color: rgb(118, 228, 94);
+    cursor: pointer;
+}
+
+#ButtonsDiv #CButton:active{
+    scale: .9;
+}
+
+#ButtonsDiv #JButton:active{
+    scale: .9;
+}
+
+#Title {
+    position: relative;
+
+    text-align: center;
+    font-size: 40px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: red;
+    font-weight: bold;
+    -webkit-text-stroke: 3px rgb(192, 4, 4);
+
+    top: -15px;
+    text-shadow: 0px 4px 10px;
+}
+
+#UsernameDiv {
+    background-color: rgba(99, 255, 104, 0);
+    width: 300px;
+    height: 40px;
+    
+    position: absolute;
+    left: 50px;
+    top: 80px;
+}
+
+#UsernameInput {
+    width: 100%;
+    height: 100%;
+
+    background-color: rgb(255, 255, 255);
+
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 30px;
+    text-align: center;
+
+    padding: 5px;
+
+    border: solid 0px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px;
+}
+
+#RoomcodeDiv {
+    background-color: rgba(99, 255, 104, 0);
+    width: 300px;
+    height: 40px;
+    
+    position: absolute;
+    left: 50px;
+    top: 150px;
+}
+
+#RoomcodeInput {
+    width: 100%;
+    height: 100%;
+
+    background-color: rgb(255, 255, 255);
+
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 30px;
+    text-align: center;
+
+    padding: 5px;
+
+    border: solid 0px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px;
+}
+
