@@ -6,17 +6,20 @@
     <title>Oliver's Cruel Trials</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="https://cdn-icons-png.flaticon.com/128/1828/1828833.png">
+    <script src="https://cdn.socket.io/4.8.3/socket.io.min.js" integrity="sha384-kzavj5fiMwLKzzD1f8S7TeoVIEi7uKHvbTA3ueZkrzYq75pNQUiUi6Dy98Q3fxb0" crossorigin="anonymous"></script>
 </head>
 <body>
+    <!-- Connection Div -->
+    <div></div>
+
+    <!-- Menu Div -->
     <div id="Menu">
-        <div id="RandomGif">
-            <!-- <img id="fuckass" src="https://cdn.discordapp.com/attachments/831810403591520277/1526833579227746304/dgd.gif?ex=6a85f1d4&is=6a84a054&hm=7c2aa0c10f0b06739d4dcb215fec1f1af68496cf0c9d0d5cd873fccf294ff861&"> -->
-        </div>
+        <div id="RandomGif"></div>
 
         <div class="sidecontainer" id="sidecontainer">
             <div id="sidebox">
 
-                <h1 id="Title">Oliver's Cruel Trials</h1>
+                <h1 class="Title" id="menuTitle">Oliver's Cruel Trials</h1>
 
                 <div id="UsernameDiv">
                     <input id="UsernameInput" type="text" placeholder="Enter a Username" maxlength="28">
@@ -24,6 +27,10 @@
 
                 <div id="RoomcodeDiv">
                     <input id="RoomcodeInput" type="text" placeholder="Room code" maxlength="28">
+                </div>
+
+                <div id="ImageInputDiv">
+                    <input id="ImageInput" type="text" placeholder="Pfp Image Link">
                 </div>
 
                 <div id="ButtonsDiv">
@@ -34,6 +41,192 @@
         </div>
     </div>
 
+    <!-- Connecion_Menu Div -->
+    <div id="defaultConnectionDiv">
+        <div id="randombg1"></div>
+        <div id="ConnectionTextMenuHolderWTFWhyisthisnamesolong">
+            <h1>Connecting To Server...</h1>
+            <h2>(This Could take upwards of a minute)</h2>
+            <h1 id="elapsedTimeMenuConnection">Elapsed Time: 0s</h1>
+        </div>
+    </div>
+
+        <!-- Game/Room Div -->
+    <div id="RoomDiv">
+        <div id="RoomBackground"></div>
+        
+        <div id="TopGameDiv">
+            <h1 class="Title" id="IngameTitle">Oliver's Cruel Trials</h1>
+            <h1 id="TopRoomCodeDiv">| Room Code: XXXX</h1>
+
+            <input id="volumeCITYHELLO" type="range" value="300" min="0" max="300" step="1">
+
+            <button id="TopCRL" class="TButton" onclick="CopyRoomLink()">Copy Room link</button>
+            <button id="TopLR" class="TButton" onclick="LeaveRoom()">Leave Room</button>
+        </div>
+
+        <div id="ChatDiv">
+            <div id="ChatHistory">
+                <!-- <div class="ChatMessage">
+                    <img class="PlayerImageFrameChat" src="https://miro.medium.com/1*kwN_Y8GNf2ZB6sNQxngVyw@2x.jpeg">
+                    <p class="ChatMessageText">Oliver Thanos Mode Mode: 1</p>
+                </div> -->
+                 <!-- <div class="ChatMessage">
+                    <p style="color: yellow; text-align: center; margin-left: auto; margin-right: auto; font-size: 1vw; font-family: Arial, Helvetica, sans-serif;">
+                        Oliver's Follower joined the game
+                    </p>
+                </div> -->
+            </div>
+            <input type="text" id="ChatBox" placeholder="Chat / Guess"></input>
+        </div>
+
+        
+
+        <div id="PlayerListDiv">
+
+        </div>
+
+        <div id="MainDiv" style="margin: 0; padding: 0;">
+
+            <div id="superdefaultdiv">
+                <p id="selectedgametype">Selected Game Type: Default</p>
+                <button id="startgamebutton" class="TButton" onclick="startGame()">Start Game</button>
+            </div>
+
+            <div id="themeDiv">
+                <h1 id="themeChoice">The current theme is: None</h1>
+                <input id="themeChoiceType" placeholder="Type a theme here">
+            </div>
+            
+
+            <!-- Main game -->
+            <div id="youtubeDiv">
+                <h1 id="VideoStatus">Song Status: Not Picked</h1>
+
+                <div id="ytdiv2">
+                    <div id="rightsidehell">
+                        <iframe id="player" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/flickermood"></iframe>
+  
+                        <div id="sliderdiv">
+                            <h1 class="videoS">Song Range</h1>
+                            <h1 class="videoS" id="videoRange">0s - 30s</h1>
+                            <input id="sliderdestruction" type="range" value="0" min="0" max="300" step="1">
+                        </div>
+                    </div>       
+                    <div id="youtubeLinksField">
+                            <h1 class="videoF">Soundcloud Link</h1>
+                            <input class="videoinputfield" id="videoLinkInput" type="text" placeholder="Soundcloud Link Here">
+                            <h1 class="videoF">Song Title</h1>
+                            <input class="videoinputfield" id="videoTitleInput" type="text" placeholder="Song Name Here">
+                            <h1 class="videoF">Song Author</h1>
+                            <input class="videoinputfield" id="videoAuthorInput" type="text" placeholder="Artist Name Here">
+                            <input class="TButton" type="button" id="submitsongbutton" onclick="onSubmitSong()" value="Submit Song">
+                    </div>            
+                </div>  
+            </div>
+
+            <div id="LetsGuessDiv">
+                <p id="songLoad">Waiting for clients: X, X, X</p>
+
+                <div id="TimerDiv">
+                    <h1 id="TrT">Time Remaining</h1>
+                    <h1 id="TimeRemainingSeconds">30s</h1>
+                </div>
+
+                <div id="GuessValley">
+                    <h1 id="TitleYo">Title</h1>
+                    <h1 id="TitleSongCurrent">_ _ _ _ _ _ _ _    _ _    _ _ _ _ _ _ _</h1>
+                    <h1 id="AuthorYo">Author</h1>
+                    <h1 id="AuthorSongCurrent">_ _ _ _ _ _ _ _ _ _    &    _ _ _ _ _ _ _ _</h1>
+                </div>
+
+                <div id="WhoPickedThisSong">
+                    <img id="WhoPickedThisSongImage" class="PlayerImageFrameSongChoice" src="https://miro.medium.com/1*kwN_Y8GNf2ZB6sNQxngVyw@2x.jpeg">
+                    <p id="WhoPickedThisSongTitle" class="PlayerSongChoosed">Oliver Thanos Mode Mode choose this song (1/2)</p>
+                </div>
+            </div>
+
+            <!-- Song best connected to word -->
+            <div id="gametype1End">
+                <div id="TimerDiv2">
+                    <h1 id="TrT2">Next song in: Xs</h1>
+                </div>
+
+                <div id="roundend1">
+                    <h1 id="TitleYoAM">Title</h1>
+                    <h1 id="TitleSongCurrent2">Silterman Vs. Nephew</h1>
+                    <h1 id="AuthorYoAM">Author</h1>
+                    <h1 id="AuthorSongCurrent2">RKXNephew</h1>
+                </div>
+
+                <iframe id="endplayer" width="40%" height="20%" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/flickermood&visual=true"></iframe>
+                <div id="endtablediv">
+                    <table id="endtable">
+                          <colgroup>
+                            <col style="width: 60%;">
+                            <col style="width: 20%;">
+                            <col style="width: 20%;">  
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>Player</th>
+                                <th>Got Title</th>
+                                <th>Got Artist</th>
+                            </tr>
+                        </thead>
+                        <tbody id="insertableCity">
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="gametype1results">
+                <h1 id="ENDgameyeahimthetexthere">
+                    Round Over
+                </h1>
+
+                <h1 id="ENDGAMETIMERAHHHH">
+                    Returning to lobby in: Xs
+                </h1>
+
+                <div id="endtablediv">
+                    <table id="resultstable">
+                          <colgroup>
+                            <col style="width: 5%;">
+                            <col style="width: 20%;">
+                            <col style="width: 15%;">
+                            <col style="width: 30%;">  
+                            <col style="width: 30%;">  
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Player</th>
+                                <th>Points</th>
+                                <th>Song</th>
+                                <th>Artist</th>
+                            </tr>
+                        </thead>
+                        <tbody id="insertableCity2">
+                            <!-- <td>1st</td>
+                            <td>Oliver GOD mode</td>
+                            <td>604</td>
+                            <td>Slitherman Vs. Nephew</td>
+                            <td>RKXNephew</td> -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Song best connected to image -->
+            <div></div>
+        </div>
+
+    </div>
+
+    <!-- required for soundcloud functions -->
+    <script src="https://w.soundcloud.com/player/api.js"></script>
     <script src="code.js"></script>
 </body>
 </html>
