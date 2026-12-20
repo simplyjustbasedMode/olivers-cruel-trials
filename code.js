@@ -495,7 +495,7 @@ function startGameServer () {
 
         
         const words_Author = currentSongAuthor_FS.split(" ")
-        const words_fA = new Array(words_Song.length).fill(false)
+        const words_fA = new Array(words_Author.length).fill(false)
 
         function updateTitle() {
             if (currentSongTitle_FS == "|||LLL:::!!!JJJHHH") {
@@ -542,7 +542,6 @@ function startGameServer () {
         updateTitle()
         updateAuthor()
 
-
         let intervalTickAmount_S = 0
         let initLS = words_fS.length
 
@@ -551,8 +550,6 @@ function startGameServer () {
             intervalTickAmount_S += 1
             updateTitle()
 
-            console.log(intervalTickAmount_S)
-            console.log(words_fS.length)
             if (intervalTickAmount_S > initLS) {
                 clearInterval(evilInterval_S)
             }
