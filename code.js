@@ -596,6 +596,9 @@ function startGameServer () {
         letsGuessDiv.style.display = "none"
         endOfRoundGuessDiv.style.display = "flex"
 
+        clearInterval(evilInterval_A)
+        clearInterval(evilInterval_S)
+
         let Date_Time = new Date().getTime()
         nextRoundIntervalTickDown = setInterval(() => {
             const OffsetTime = Math.floor((new Date().getTime() - Date_Time)/1000)
